@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title>Diamond Ring Purchase – Thiroc</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Official purchase of the Thiroc diamond ring in Malaysia by a Tamil-Nadu businessman.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
   <style>
     :root {
       --bg: #fafafa;
@@ -12,6 +17,7 @@
       --radius: 12px;
       --shadow: 0 8px 20px rgba(0, 0, 0, .06);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       margin: 0;
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -47,32 +53,35 @@
       overflow: hidden;
       transition: transform .3s ease;
     }
-    .card:hover {
-      transform: translateY(-6px);
-    }
+    .card:hover { transform: translateY(-6px); }
     .card img {
       width: 100%;
       height: 260px;
       object-fit: cover;
       display: block;
     }
-    .caption {
+    figcaption {
       padding: 20px 24px 24px;
     }
-    .caption h3 {
+    figcaption h3 {
       margin: 0 0 10px;
       font-size: 1.3rem;
       font-weight: 600;
     }
-    .caption p {
+    figcaption p {
       margin: 0;
       line-height: 1.6;
       font-size: .95rem;
     }
-    .note {
+    footer {
       margin-top: 40px;
+      font-size: .8rem;
       font-style: italic;
       opacity: .8;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -83,29 +92,36 @@
 
   <div class="gallery">
     <!-- Card 1 -->
-    <div class="card">
-      <img src="1000143247.jpg" alt="Diamond ring Thiroc – image 1">
-      <div class="caption">
+    <figure class="card">
+      <img src="1000143247.jpg" alt="Diamond ring Thiroc – image 1" loading="lazy">
+      <figcaption>
         <h3>Purchase Confirmation</h3>
         <p>
           The diamond ring <strong>Thiroc</strong> was officially purchased in Malaysia today by a foreigner.
           The businessman's name has not been disclosed.
         </p>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
 
     <!-- Card 2 -->
-    <div class="card">
-      <img src="1000143244.jpg" alt="Diamond ring Thiroc – image 2">
-      <div class="caption">
+    <figure class="card">
+      <img src="1000143244.jpg" alt="Diamond ring Thiroc – image 2" loading="lazy">
+      <figcaption>
         <h3>Buyer Details</h3>
         <p>
           Note: He is a businessman from <strong>Tamil Nadu</strong>.
         </p>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   </div>
 
-  <p class="note">Images & information provided on 4 Oct 2025</p>
+  <footer>Images & information provided on 4 Oct 2025</footer>
+
+  <!-- PWA service-worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
 </body>
 </html>
